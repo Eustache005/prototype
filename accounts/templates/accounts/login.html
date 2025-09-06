@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supermarché en ligne</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(to left, #a2a595, #f6ead4, #b4a284);
+}
+
+a {
+color: #4CAF50;
+text-decoration: none;
+}
+
+.card {
+position: absolute;
+left: 10%;
+top:25%;
+text-align: center;
+background: linear-gradient(to left, #a2a595, #f6ead4, #b4a284);
+padding: 1em;
+width: 70%;
+height: 35%;
+border: 1px solid #ddd;
+border-radius: 0.5em;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+input {
+width: 90%;
+font-size: 16px;
+padding: 0.5em;
+background: linear-gradient(to left, #a2a595, #f6ead4, #b4a284);
+border: 1px solid #ddd;
+border-radius: 0.5em;
+}
+
+button {
+width: 98%;
+font-size: 16px;
+padding: 0.5em;
+background: linear-gradient(to left, #a2a595, #f6ead4, #b4a284);
+color: black;
+border: 1px solid #f6ead4;
+border-radius: 0.5em;
+cursor: pointer;
+margin-top: 40px;
+}
+
+</style>
+
+<script>
+
+</script>
+
+</head>
+<body>
+<div class="card">
+<h2>Login</h2>
+<form method="POST">
+{% csrf_token %}
+<p><input id="username", type="text" name="username" placeholder='Name'></p>
+<p><input id="password", type="password" name="password" placeholder='Password'></p>
+<button type="submit">Login</button>
+</form>
+</div>
+
+</body>
+</html>

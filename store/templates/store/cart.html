@@ -1,0 +1,272 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping en ligne</title>
+    <style>
+      body {
+        font-family: Arial narrow;
+	background: #e5e5dc;
+	margin-left:10px;
+      }
+
+      a {
+	color: black;
+	text-decoration: none;
+      }
+
+      h3{
+	margin-top: 0px;
+	margin-left: 5px;
+      }
+
+      .return {
+	filter: invert(-1) brightness(98%);
+	width: 30px; 
+	height: 30px;
+	margin-top: 20px;
+      }
+
+
+button.course {
+ width: 87%;
+ border: 1px solid grey;
+ border-radius: 30px;
+ margin-top: 60px;
+ margin-bottom: 30px;
+ margin-left: 15px;
+ font-size: 20px;
+ background: #e5e5dc;
+ color: black;
+ font-weight: bold;
+ padding-left: 20px;
+ padding-right: 20px;
+ padding-top: 15px;
+ padding-bottom: 15px;
+}
+
+.panier {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 60%;
+margin-left: 20%;
+}
+
+.panier img{
+width: 30px;
+height: 30px;
+}
+
+.panier h3 {
+margin-top: 20px;
+margin-left: 5px;
+}
+
+.grid-produits_2 {
+width:100%;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+row-gap: 0em;
+column-gap: 0.5em;
+margin-left: 15px;
+margin-right: 0px;
+}
+
+.card_2 {
+background: #e5e5dc;
+padding: 1em;
+width:85%;
+height: 250px;
+margin-left: -21px;
+border: 1px solid #ddc3a5;
+border-radius: 0.5em;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.card_2 img {
+width: 100%;
+height: 60%;
+object-fit: fill;
+border-radius: 0.5em 0.5em 0 0;
+}
+
+.liner  {
+display: inline;
+justify-content: space-between;
+align-items: center;
+height: 25px;
+padding: 0;
+margin-top: 10px;
+}
+
+.liner_2  {
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 25px;
+padding: 0;
+margin-top: 0px;
+font-weight: bold;
+}
+
+.liner_2 input {
+color: black;
+background: #e5e5dc;
+width: 30%;
+height: 18px;
+font-size: 16px;
+text-align: center;
+margin-right: 10px;
+}
+
+.liner_3  {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 102%;
+height: 25px;
+padding: 0;
+margin-top: 10px;
+}
+
+.liner_3 button {
+width: 45%;
+height: 25px;
+font-size: 16px;
+background: #4CAF50;
+color: #fff;
+border: none;
+border-radius: 10px;
+padding-bottom: 0px;
+}
+
+button.delete {
+width: 100%;
+background: red;
+}
+
+.card_2 h3 {
+    display: block;
+    margin-block-start: 0.1em;
+    margin-block-end: 0.1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
+}
+
+.card_2 h4 {
+    display: block;
+    margin-block-start: 0.1em;
+    margin-block-end: 0.1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
+    text-decoration: none;
+}
+
+.card_3 {
+background: #e5e5dc;
+padding: 1em;
+width: 80%;
+height: 80px;
+margin-left: -17px;
+border: 1px solid #808080;
+border-radius: 0.5em;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+    </style>
+  </head>
+    <body>
+
+	<a href="{% url 'index' %}"><img src="{% static 'return.png' %}" class="return"></a>
+
+            <h2 style="text-align:center; color:black; margin-left:0px; margin-top:-35px;"><b>Panier</b></h2>
+            {% if orders %}
+               <div class="grid-produits_2">
+               {% for order in orders %}
+                 <div class="card_2">
+		   <img src="{{ order.product.thumbnail.url }}" alt="{{ order.product.name }}">
+		   <div class="liner">
+		     <div class="name"><h3>{{ order.product.name }}</h3></div>
+		     <div class="price"><h4>{{ order.product.price }} FCFA</h4></div>
+		   </div>
+		     <form action='{% url 'update-cart' order.id %}' method="post" class="add" style="display: inline;">
+		       {% csrf_token %}
+		       <div class="liner_2">
+		         <label for="quantity" style='font-size: 16px;'>Quantité : </label>
+		         <input type="number" name="quantity_modify" min="1" value="{{ order.quantity }}" required>
+		       </div>
+		   <div class="liner_3">
+		       <button class="update">Modifier</button>
+		     </form>
+		     <form action='{% url 'remove-from-cart' order.id %}' method="post" class="remove">
+		       {% csrf_token %}
+		       <button class="delete">Supprim.</button>
+		     </form>
+		   </div>
+	         </div>
+               {% endfor %}
+	       </div>
+	        <h2 style="text-align:center; color:black; margin-left:0px;"><b>Modalités</b></h2>
+		<div class="grid-produits_2">
+		  <div class="card_3">
+		    <h3 style="text-align:center; color:black;"><b>Réservation</b></h3>
+
+		    <h4 style="text-align:center; color:black;"><b>{{reservation}} FCFA</b><input type='radio' name='option' class='option1' style="margin-left: 90%;" onclick='option_1()' {% if option == 'option1' %}checked{% endif %}></h4>
+		  </div>
+		  <div class="card_3">
+		    <h3 style="text-align:center; color:black;"><b>Achat</b></h3>
+
+		    <h4 style="text-align:center; color:black;"><b>{{total}} FCFA</b><input type='radio' name='option' class='option2' style="margin-left: 90%;" onclick='option_2()' {% if option == 'option2' %}checked{% endif %}></h4>
+		  </div>
+		</div>
+	        <h2 style="text-align:center; color:black; margin-left:0px;"><b>Transactions</b></h2>
+		<div class="grid-produits_2">
+		  <div class="card_3">
+		    <h3 style="text-align:center; color:black;"><b>Orange</b></h3>
+
+		    <h4 style="text-align:center; color:black;"><b>656 26 49 44</b></h4>
+		  </div>
+		  <div class="card_3">
+		    <h3 style="text-align:center; color:black;"><b>MTN</b></h3>
+
+		    <h4 style="text-align:center; color:black;"><b>654 23 56 78</b></h4>
+		  </div>
+		</div>
+                {% if option != None %}
+		 <form action='{% url 'send_email' %}' method="post">
+	     	 {% csrf_token %}
+		   <input type='hidden' name="option" value='{{ option }}'>
+	           <button type="submit" id='commander' class='course' onclick="alert('Votre commande a été envoyée. Fashion vous remercie ! Vous recevrez un message de confirmation.')">Terminer</button>
+		 </form>
+		{% else %}
+		  <button type="submit" id='commander' class='course' onclick="alert('Veillez selectionner la modalité choisie')">Terminer</button>
+		{% endif %}
+          {% else %}
+            <div class='panier'>
+              <img src="{% static 'cart.png' %}" >
+              <h3>Votre panier est vide</h3>
+            </div>
+            <button type="submit" id='fermer-cart-details' class='course'><a href="{% url 'index' %}">Commencer les achats</a></button>
+          {% endif %}
+
+    <script>
+      function option_1() {
+	option = document.querySelector('.option1').value;
+	window.location.href = "{% url 'cart' %}?option=option1";
+      }
+      function option_2() {
+	option = document.querySelector('.option2').value;
+	window.location.href = "{% url 'cart' %}?option=option2";
+      }
+
+    </script>
+
+    </body>
+</html>

@@ -1,0 +1,857 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping en ligne</title>
+    <style>
+      body {
+        font-family: Arial narrow;
+	background: #e5e5dc;
+      }
+
+      header {
+	background: #808080;
+	margin-left: -10px;
+	margin-right: -10px;
+	margin-top: -10px;
+	padding-left: 15px;
+	padding-right: 10px;
+      }
+
+      .formulaire {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 50px;
+        margin-right: 10px;
+      }
+
+        header input{
+	width: 40%;
+        border-radius: 50px;
+        border: 1px solid grey;
+        height: 25px;
+        text-indent: 20px;
+	background: #e5e5dc;
+      }
+
+      .menu img, .profil img, .cart img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .indice {
+        position: absolute;
+	left: 95%;
+	top: 0.5%;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: red;
+	color: white;
+	font-size: 10px;
+	text-align: center;
+      }
+
+      .conteneur {
+        margin-top: 20px;
+        color: grey;
+        width: 100%;
+        height: 50px;
+        overflow: hidden;
+      }
+
+      .contenu {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .contenu form {
+        font-weight: bold;
+        margin-right: 20px;
+        white-space: nowrap;
+      }
+
+      .selected {
+        color: black;
+	font-weight: bold;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        text-decoration-thickness: 2px;
+      }
+
+      .select .name_secondaire{
+	color: black;
+	font-weight: bold;
+      }
+
+      .select .image {
+	border: 2px solid black;
+      }
+
+      .conteneur_2 {
+	margin-top: -15px;
+	margin-left: -5px;
+	color: grey;
+	width: 100%;
+	height: 120px;
+	overflow: hidden;
+	display: flex;
+      }
+
+      .contenu_2 {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	overflow-x: auto;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+      }
+
+      .package {
+	width: 100px;
+	height: 100px;
+      }
+
+      .image {
+	width: 80px;
+	height: 80px;
+	background: white;
+	border: 1px solid grey;
+	border-radius: 50%;
+	position: relative;
+	left: 10%;
+	top: 0%;
+	margin-right: 20px;
+	flex-shrink: 0;
+	overflow: hidden;
+      }
+
+	.image img {
+	width: 100px;
+	height: 100px;
+	position: relative;
+	left: -10%;
+        top: -10%;
+      }
+
+      .package figcaption {
+	font-weight: bold;
+	text-align: center;
+	position: relative;
+	left:0px;
+	top: 5px;
+      }
+
+      .conteneur_3 {
+        margin-top: 15px;
+        color: grey;
+        width: 100%;
+        height: 20px;
+        overflow: hidden;
+
+      }
+
+      .contenu_3 {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .contenu_3 form {
+        font-weight: bold;
+        margin-right: 20px;
+        white-space: nowrap;
+      }
+
+      section {
+	margin-left: -10px;
+	margin-right: -5px;
+	margin-top: 20px;
+	margin-bottom: 10px;
+      }
+
+      .grid-produits {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	row-gap: 1.5em;
+	column-gap: 0.5em;
+      }
+
+      a {
+	color: black;
+	text-decoration: none;
+      }
+
+      .card {
+	background: #e5e5dc;
+	padding: 0em;
+	height: 320px;
+      }
+
+      .card img{
+	width: 100%;
+	height: 75%;
+	object-fit: fill;
+	object-position: center;
+	border: 1px solid #ddc3a5;
+      }
+
+      h3{
+	margin-top: 0px;
+	margin-left: 5px;
+	margin-bottom: -3px;
+      }
+
+      h4{
+	margin-top: 15px;
+	margin-left: 5px;
+      }
+
+      .line  {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 25px;
+	padding: 0;
+	margin-top: -10px;
+      }
+
+      .add {
+	width: 40px;
+	height: 22px;
+	border-radius: 20px;
+	border: 1px solid black;
+	text-align: center;
+	margin-right: 20px;
+	background: #e5e5dc;
+      }
+
+      .add img {
+	margin-top: 0px;
+	width: 20px;
+	height: 20px;
+      }
+
+.modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 85%;
+  display: none;
+  border-radius: 50px;
+  background: #e5e5dc;
+}
+
+.modal-content {
+  position: relative;
+  background: #e5e5dc;
+  margin: 15% auto;
+  padding: 20px;
+  width: 90%;
+  height: 100%;
+  border-radius: 50px;
+}
+
+.modal-content img {
+ margin-left: 15px;
+ margin-top: -20px;
+ width: 90%;
+ height: 50%;
+ border-radius: 30px;
+}
+
+.modal-content button {
+ width: 87%;
+ height: 50px;
+ background: #e5e5dc;
+ border-radius: 30px;
+ color: black;
+ font-weight: bold;
+ font-size: 20px;
+ border: 2px solid #a5a595;
+ margin-left: 15px;
+ margin-top: 30px;
+}
+
+.modal-content h2, .modal-content h3 {
+  margin-left: 15px;
+}
+
+.overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.5);
+display: none;
+}
+
+.quantity {
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 50px;
+width: 87%;
+margin-top: 10px;
+margin-left: 15px;
+border: 1px solid grey;
+}
+
+.quantity input {
+color: black;
+border: none;
+background: #e5e5dc;
+width: 50%;
+height: 25px;
+font-size: 20px;
+text-align: center;
+margin-right: 20px;
+}
+
+.grid-categorie {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+row-gap: 3em;
+column-gap: 0em;
+margin-left: 0%;
+width: 90%;
+margin-bottom: 100px;
+}
+
+.cat{
+width: 100%;
+}
+
+.modal_2 {
+  position: fixed;
+  bottom: 0;
+  left: 0%;
+  width: 100%;
+  height: 90%;
+  display: none;
+  border-radius-top: 50px;
+  background: #e5e5dc;
+}
+
+.modal-content-2 {
+  position: relative;
+  padding: 20px;
+  background: #e5e5dc;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.pack {
+width: 90px;
+height: 90px;
+}
+
+.pack figcaption {
+font-weight: bold;
+text-align: center;
+position: relative;
+left: 7%;
+top: 10px;
+}
+
+.modal_3 {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90%;
+  display: none;
+  border-radius-top: 50px;
+  background: #e5e5dc;
+}
+
+.modal-content-3 {
+  position: relative;
+  background: #e5e5dc;
+  padding: 20px;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.modal-content-3 input {
+ width: 85%;
+ height: 50px;
+ border: 1px solid grey;
+ border-radius: 50px;
+ margin-top: -5px;
+ margin-bottom: 10px;
+ font-size: 20px;
+ font-weight: bold;
+ text-indent: 20px;
+ background: #e5e5dc;
+}
+
+.modal-content-3 span {
+ width: 75%;
+ height: 40px;
+ border: 1px solid grey;
+ border-radius: 30px;
+ margin-top: -5px;
+ margin-bottom: 10px;
+ font-size: 20px;
+ padding-left: 20px;
+ padding-right: 20px;
+ padding-top: 10px;
+ padding-bottom: 10px;
+}
+
+.modal-content-3 button, .modal-content-4 button.course, .modal-content-5 button.forget {
+ width: 87%;
+ border: 1px solid grey;
+ border-radius: 30px;
+ margin-top: 60px;
+ margin-bottom: 100px;
+ margin-left: 5px;
+ font-size: 20px;
+ background: #e5e5dc;
+ color: black;
+ font-weight: bold;
+ padding-left: 20px;
+ padding-right: 20px;
+ padding-top: 15px;
+ padding-bottom: 15px;
+}
+
+.modal_4 {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90%;
+  display: none;
+  border-radius-top: 50px;
+  background: #e5e5dc;
+}
+
+.modal-content-4 {
+  position: relative;
+  background: #e5e5dc;
+  padding: 20px;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.panier {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 50%;
+margin-left: 20%;
+}
+
+.panier img{
+width: 30px;
+height: 30px;
+}
+
+.panier h3 {
+margin-top: 20px;
+margin-left: 0px;
+}
+
+.grid-produits_2 {
+width:98%;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+row-gap: 0.5em;
+column-gap: 0.5em;
+margin-left: -15px;
+}
+
+.card_2 {
+background: white;
+padding: 1em;
+height: 250px;
+border: 1px solid #ddc3a5;
+border-radius: 0.5em;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.card_2 img {
+width: 100%;
+height: 60%;
+object-fit: fill;
+border-radius: 0.5em 0.5em 0 0;
+}
+
+.liner  {
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 25px;
+padding: 0;
+margin-top: 10px;
+}
+
+.liner_2  {
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 25px;
+padding: 0;
+margin-top: -15px;
+}
+
+.liner_2 input {
+color: black;
+background: white;
+width: 30%;
+height: 18px;
+font-size: 16px;
+text-align: center;
+margin-right: 10px;
+}
+
+.liner_3  {
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 25px;
+padding: 0;
+margin-top: 10px;
+}
+
+.liner_3 button {
+width: 45%;
+height: 25px;
+font-size: 16px;
+background: #4CAF50;
+color: #fff;
+border: none;
+border-radius: 10px;
+padding-bottom: 0px;
+}
+
+button.delete {
+width: 100%;
+background: red;
+}
+
+.card_2 h3 {
+    display: block;
+    margin-block-start: 0.1em;
+    margin-block-end: 0.1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
+}
+
+.card_2 h4 {
+    display: block;
+    margin-block-start: 0.1em;
+    margin-block-end: 0.1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
+    text-decoration: none;
+}
+
+.card_3 {
+background: white;
+padding: 1em;
+height: 80px;
+border: 1px solid #ddc3a5;
+border-radius: 0.5em;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.map {
+position: relative;
+left: 20%;
+top: 20%;
+filter: invert(1) brightness(98%);
+}
+
+.mapping {
+position: fixed;
+left: 80%;
+top: 85%;
+width: 50px;
+height: 50px;
+border: 1px solid #808080;
+border-radius: 50%;
+background: #808080;
+}
+
+    </style>
+  </head>
+    <body>
+        <header>
+          <form action="{% url 'search-product' %}" method="get" class='formulaire'>
+            <label style="font-size:20px; color: black;"><center><b>Fashion</b></center></label>
+            <input type="search" id="search-input" name="q"  placeholder="vêtements fem...">
+            <a class="menu"><img src="{% static 'menu.png' %}"></a>
+            <a class="profil"><img src="{% static 'profil.png' %}" ></a>
+	    {% if name != None %}
+              <a href='{% url 'cart' %}' class="cart"><img src="{% static 'cart.png' %}" ></a>
+	    {% else %}
+		<a onclick="alert('Veillez remplir les informations dans profil !')" class="cart"><img src="{% static 'cart.png' %}"></a>
+	    {% endif %}
+	    {% if number > 0 %}
+	      <div class='indice'>{{number}}</div>
+	    {% endif %}
+          </form>
+        </header>
+
+        <div class='conteneur'>
+          <div class='contenu'>
+            {% for princip in principale %}
+              <form action="{% url 'index' %}" method="get" class='principale' onclick="this.submit(); return false;">
+                <input type="hidden" name="principale" value={{ princip.name }} >
+                {{ princip.name }}
+              </form>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class='conteneur_2'>
+          <div class='contenu_2'>
+            {% for sec in secondaire %}
+              <div class='package'>
+                <form action="{% url 'index' %}" method="get" class='secondaire' onclick="this.submit(); return false;">
+                  <input type='hidden' id='principale' value={{ sec.principale.name }}>
+                  <input type='hidden' class='principale' value={{ sec.name }}>
+                  <input type='hidden' name='secondaire' class='principale' value={{ sec.principale.name }},{{ sec.name }}>
+                  <div class='image'><img src="{{ sec.thumbnail.url }}">
+                    </div><figcaption class="name_secondaire">{{ sec.name }}</figcaption>
+                  </div>
+                </form>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class='conteneur_3'>
+          <div class='contenu_3'>
+            {% for ter in tertiaire %}
+              <form action="{% url 'index' %}" method="get" class='tertiaire' onclick="this.submit(); return false;">
+                <input type='hidden' value={{ ter.name }}>
+                <input type="hidden" id='secondaire' name="tertiaire" class='principale' value={{ ter.secondaire.name }} >
+		<input type='hidden' name='tertiaire' class='principale' value={{ ter.principale.name }},{{ ter.secondaire.name }},{{ ter.name }}>
+                {{ ter.name }}
+              </form>
+            {% endfor %}
+          </div>
+        </div>
+
+        <section class="produits">
+          <div class="grid-produits">
+            {% for product in products %}
+            {% if product.stock > 0 %}
+              <div class="card">
+                <input type='hidden' id='tertiaire' value={{ product.tertiaire.name }}>
+                <img src="{{ product.thumbnail.url }}" alt="{{ product.name }}>
+                  <div class="product_name"><h3>{{ product.name }}</h3>
+            	  <h4>En stock : {{ product.stock }}</h4>
+                  <div class="line">
+                  <div class="price"><h4>{{ product.price }} FCFA</h4></div>
+                  <div class="add">
+                    <a class='detail'
+                    data-name='{{ product.name }}'
+                    data-price='{{ product.price }}'
+                    data-thumbnail='{{ product.thumbnail.url }}',
+                    data-code='{{ product.code }}',
+		    data-stock='{{ product.stock }}',
+		    data-taille='{{ product.taille }}'>
+                    <img src="{% static 'add.png' %}">
+                    </a>
+                  </div>
+                  </div>
+              </div>
+            {% endif %}
+            {% endfor %}
+          </div>
+        </section>
+
+        <script>
+            principale = document.getElementById('principale').value;
+            forms = document.querySelectorAll('form.principale');
+            forms.forEach(function(form) {
+              if (form.querySelector('input').value === principale) {
+                form.classList.add('selected');
+              }
+            });
+
+            secondaire = document.getElementById('secondaire').value;
+            forms = document.querySelectorAll('form.secondaire');
+            forms.forEach(function(form) {
+              if (form.querySelector('input.principale').value === secondaire) {
+                form.classList.add('select');
+              }
+            });
+
+            tertiaire = document.getElementById('tertiaire').value;
+            forms = document.querySelectorAll('form.tertiaire');
+            forms.forEach(function(form) {
+              if (form.querySelector('input').value === tertiaire) {
+                form.classList.add('selected');
+              }
+            });
+        </script>
+
+        <div class='overlay'></div>
+          <div id="page-details" class="modal">
+            <div class="modal-content">
+              <img src="" class='thumbnail'>
+              <h3 class='name' style="margin-top: 10px;"></h3>
+              <h3 class='stock' style="margin-top: 10px;"></h3>
+              <h3 class='taille' style="margin-top: 10px;"></h3>
+              <h3 class='price' style="margin-top: 10px;"></h3>
+              <form action="{% url 'add-to-cart' %}" method="post" id="quantity">
+              {% csrf_token %}
+               <div class='quantity' style="font-weight: bold;">
+                <label style="font-size:20px; margin-left: 10px;">Quantité</label>
+                <label style="font-size:20px;">|</label>
+                <input type='hidden' class='code' name='code'>
+                <input type="number" name="quantity" min="1" value="1" required>
+               </div>
+               <button type="submit" class='add-to-cart' id="fermer-page-details">Ajouter au panier</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          const detailLinks = document.querySelectorAll('.detail');
+          detailLinks.forEach((link) => {
+            link.addEventListener("click", function() {
+              const name = link.dataset.name;
+              const price = link.dataset.price;
+              const thumbnail = link.dataset.thumbnail;
+              const code = link.dataset.code;
+	      const taille = link.dataset.taille;
+
+              document.querySelector(".modal-content .thumbnail").src = thumbnail;
+              document.querySelector(".modal-content .name").textContent = name;
+              document.querySelector(".modal-content .price").textContent = price+' FCFA ';
+              document.querySelector(".modal-content .code").value = code;
+              document.querySelector(".modal-content .taille").textContent = ' Taille : '+taille;
+
+              document.getElementById("page-details").style.display = "block";
+              document.querySelector(".overlay").style.display = "block";
+	      document.querySelector(".map").style.display = "none";
+	      document.querySelector(".mapping").style.display = "none";
+            });
+          });
+
+          document.getElementById("fermer-page-details").addEventListener("click", function() {
+            document.getElementById("page-details").style.display = "none";
+            document.querySelector(".overlay").style.display = "none";
+            document.querySelector(".map").style.display = "block";
+            document.querySelector(".mapping").style.display = "block";
+          });
+
+          document.querySelector(".overlay").addEventListener("click", function() {
+            document.getElementById("page-details").style.display = "none";
+            document.querySelector(".overlay").style.display = "none";
+            document.querySelector(".map").style.display = "block";
+            document.querySelector(".mapping").style.display = "block";
+          });
+        </script>
+
+        <div id="categorie-details" class="modal_2">
+          <div class="modal-content-2">
+            <h2 style="font-size:20px; width: 100%; text-align:center; color:black; margin-left:-10px; margin-bottom: 20px;"><b>Acheter par catégories</b></h2>
+            <div class="grid-categorie">
+              {% for sec in secondaire_all %}
+               <form action="{% url 'index' %}" method="get" class='categorie' onclick="this.submit(); return false;">
+		<input type='hidden' name='secondaire' value={{ sec.principale.name }},{{ sec.name }}>
+                <div class="cat"> 
+                  <div class='pack'><div class='image'><img src="{{ sec.thumbnail.url }}" ></div><figcaption>{{ sec.name }}</figcaption></div>
+                </div>
+               </form>
+              {% endfor %}
+            </div>    
+          </div>
+        </div>
+
+        <script>
+          document.querySelector(".menu").addEventListener("click", function() {
+            document.getElementById("categorie-details").style.display = "block";
+            document.querySelector(".overlay").style.display = "block";
+            document.querySelector(".map").style.display = "none";
+            document.querySelector(".mapping").style.display = "none";
+          });
+
+          document.getElementById("fermer-page-details").addEventListener("click", function() {
+            document.getElementById("categorie-details").style.display = "none";
+            document.querySelector(".overlay").style.display = "none";
+            document.querySelector(".map").style.display = "block";
+            document.querySelector(".mapping").style.display = "block";
+          });
+
+          document.querySelector(".overlay").addEventListener("click", function() {
+            document.getElementById("categorie-details").style.display = "none";
+            document.querySelector(".overlay").style.display = "none";
+            document.querySelector(".map").style.display = "block";
+            document.querySelector(".mapping").style.display = "block";
+          });
+        </script>
+
+        <form  method="POST">
+        {% csrf_token %}
+        <div id="profil-details" class="modal_3">
+          <div class="modal-content-3">
+            <h2 style="width: 100%; text-align:center; color:black; margin-left:-10px;"><b>Informations</b></h2>
+            <h2>Nom</h2>
+            <input type='text' name="name" value='{% if name != None %}{{ name }}{% endif %}'>
+            <h2>Prénom</h2>
+            <input type='text' name="surname" value='{% if surname != None %}{{ surname }}{% endif %}'>
+            <h2>Numéro de tél.</h2>
+            <input type='number' placeholder='Entrez votre numéro' name="phonenumber" value='{% if phonenumber != None %}{{ phonenumber }}{% endif %}'>
+            <button id='fermer-profil-details' >Utiliser</button>
+          </div>
+        </div>
+        </form>
+
+        <script>
+          document.querySelector(".profil").addEventListener("click", function() {
+            document.getElementById("profil-details").style.display = "block";
+            document.querySelector(".overlay").style.display = "block";
+            document.querySelector(".map").style.display = "none";
+            document.querySelector(".mapping").style.display = "none";
+            localStorage.setItem('modalOuvert', 'true');
+          });
+
+          document.getElementById("fermer-profil-details").addEventListener("click", function() {
+            document.getElementById("profil-details").style.display = "none";
+            document.querySelector(".overlay").style.display = "none";
+            document.querySelector(".map").style.display = "block";
+            document.querySelector(".mapping").style.display = "block";
+            localStorage.setItem('modalOuvert', 'false');
+          });
+
+          document.querySelector(".overlay").addEventListener("click", function() {
+            document.getElementById("profil-details").style.display = "none";
+            document.querySelector(".overlay").style.display = "none";
+            document.querySelector(".map").style.display = "block";
+            document.querySelector(".mapping").style.display = "block";
+            localStorage.setItem('modalOuvert', 'false');
+          });
+        </script>
+
+	<div class='mapping'>
+	  <a href={% url 'mapping' %}><img src="{% static 'map.png' %}" style="width: 30px; height: 30px;" class='map'></a>
+	</div>
+
+    </body>
+</html>

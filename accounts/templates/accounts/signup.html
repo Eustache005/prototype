@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supermarché en ligne</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+}
+
+.return {
+filter: invert(42%) sepia(93%) saturate(1352%) hue-rotate(87deg) brightness(98%) contrast(97%);
+width: 30px; 
+height: 30px;
+margin: 1em;
+}
+
+a {
+color: #4CAF50;
+text-decoration: none;
+}
+
+.card {
+position: absolute;
+left: 10%;
+top:25%;
+text-align: center;
+background-color: #fff;
+padding: 1em;
+width: 70%;
+height: 35%;
+border: 1px solid #ddd;
+border-radius: 0.5em;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+input {
+width: 90%;
+font-size: 16px;
+padding: 0.5em;
+background-color: #f7f7f7;
+border: 1px solid #ddd;
+border-radius: 0.5em;
+}
+
+button {
+width: 98%;
+font-size: 16px;
+padding: 0.5em;
+background-color: #4CAF50;
+color: #fff;
+border: 1px solid #ddd;
+border-radius: 0.5em;
+cursor: pointer;
+}
+
+</style>
+
+<script>
+
+</script>
+
+</head>
+<body>
+<a href="javascript:history.back()"><img src="{% static 'return.png' %}" class="return"></a>
+<div class="card">
+<h2>Register</h2>
+<form method="POST">
+{% csrf_token %}
+<p><input id="username", type="text" name="username" placeholder='Name'></p>
+<p><input id="password", type="password" name="password" placeholder='Password'></p>
+<button type="submit">Register</button>
+</form>
+<p>Already have an account ? <a href="{% url 'login' %}">Login</a></p>
+</div>
+
+</body>
+</html>
